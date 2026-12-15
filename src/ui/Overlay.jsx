@@ -147,7 +147,7 @@ export default function Overlay({ ready }) {
             </div>
             <div>
               <b>
-                0<Count to={3} on={onSet.about} />
+                0<Count to={6} on={onSet.about} />
               </b>
               <span className="mono dim">Certifications</span>
             </div>
