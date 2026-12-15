@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 const Icons = {
   mail: (
@@ -24,8 +24,9 @@ const Icons = {
   ),
 };
 
-function Magnetic({ className, label, children, onClick }) {
+function Magnetic({ className, label, children, onClick, href, target, rel }) {
   const ref = useRef(null);
+  const Element = href ? 'a' : 'button';
   const onMove = (e) => {
     const r = ref.current.getBoundingClientRect();
     const x = (e.clientX - r.left - r.width / 2) * 0.35;
@@ -34,23 +35,24 @@ function Magnetic({ className, label, children, onClick }) {
   };
   const reset = () => (ref.current.style.transform = '');
   return (
-    <button type="button" ref={ref} className={className} aria-label={label} onMouseMove={onMove} onMouseLeave={reset} onClick={onClick}>
+    <Element
+      type={href ? undefined : 'button'}
+      href={href}
+      target={target}
+      rel={rel}
+      ref={ref}
+      className={className}
+      aria-label={label}
+      onMouseMove={onMove}
+      onMouseLeave={reset}
+      onClick={onClick}
+    >
       {children}
-    </button>
+    </Element>
   );
 }
 
 export default function Contact() {
-  const [resume, setResume] = useState('idle');
-  useEffect(() => {
-    if (resume !== 'busy') return;
-    const a = setTimeout(() => setResume('done'), 1300);
-    const b = setTimeout(() => setResume('idle'), 3800);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
-    };
-  }, [resume]);
   return (
     <div className="ct">
       <span className="mono dim">(07) Contact</span>
@@ -66,25 +68,35 @@ export default function Contact() {
       </h2>
       <div className="ct-row">
         <div className="socials">
-          <Magnetic className="soc" label="Email">
+          <Magnetic
+            className="soc"
+            label="Email"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=omprakashmishra79801%40gmail.com"
+          >
             {Icons.mail}
           </Magnetic>
-          <Magnetic className="soc" label="LinkedIn">
+          <Magnetic className="soc" label="LinkedIn" href="https://www.linkedin.com/in/om-prakash-mishra-86375832a">
             {Icons.linkedin}
           </Magnetic>
-          <Magnetic className="soc" label="Phone">
+          <Magnetic className="soc" label="Phone" href="tel:+917980116887">
             {Icons.phone}
           </Magnetic>
         </div>
-        <Magnetic className={`resume r-${resume}`} label="Résumé" onClick={() => resume === 'idle' && setResume('busy')}>
+        <Magnetic
+          className="resume"
+          label="Résumé"
+          href="https://drive.google.com/file/d/13shMHfFz3hOtXgOjxp-ddgsou13xGuE2/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span className="resume-ic">{Icons.arrow}</span>
-          <span className="resume-txt">{resume === 'idle' ? 'Résumé' : resume === 'busy' ? 'Preparing' : 'On request'}</span>
+          <span className="resume-txt">Résumé</span>
           <span className="resume-fill" />
         </Magnetic>
       </div>
       <footer className="foot">
-        <span className="mono dim">© 2026 Shamya Lohitha</span>
-        <span className="mono dim">Full Stack · AI</span>
+        <span className="mono dim">© Om Prakash Mishra</span>
+        <span className="mono dim">Full Stack · AIML</span>
       </footer>
     </div>
   );

@@ -124,7 +124,7 @@ html.has-cursor * {
   inset: 0 0 auto 0;
   z-index: 50;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding: 1.8rem var(--pad);
   opacity: 0;
@@ -240,6 +240,69 @@ html.has-cursor * {
 }
 .hm-col.right {
   text-align: right;
+}
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 3vh;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  background: rgba(10, 10, 11, 0.45);
+  backdrop-filter: blur(8px);
+  color: var(--mute);
+  transform: translateX(-50%);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(10, 10, 11, 0.7);
+  color: var(--ink);
+}
+.scroll-cue .mono {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.scroll-cue-icon {
+  position: relative;
+  width: 14px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+.scroll-cue-icon span {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  animation: scroll-cue-wheel 1.3s ease-in-out infinite;
+}
+@keyframes scroll-cue-wheel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-icon span {
+    animation: none;
+  }
 }
 
 /* about */

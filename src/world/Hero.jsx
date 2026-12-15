@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
-import portraitUrl from '../assets/lohitha.webp';
+import portraitUrl from '../assets/om-prakash-mishra.webp';
 import { store, clamp, lerp, ease, easeOut } from '../store.js';
 import { sampleWord, measure, glowTexture } from './textures.js';
 
-/* ---------------- Particle word: LOHITHA → PORTFOLIO ---------------- */
+/* ---------------- Particle word: OM PRAKASH MISHRA → PORTFOLIO ---------------- */
 const pointsVert = /* glsl */ `
 attribute vec3 aA;
 attribute vec3 aB;
@@ -140,8 +140,8 @@ export default function Hero() {
       const N = store.mobile ? 9000 : 22000;
       const norm = measure('PORTFOLIO', font);
       const A = sampleWord('PORTFOLIO', N, norm, font);
-      const B = sampleWord('LOHITHA', N, norm, font);
-      wordRatio.v = measure('LOHITHA', font) / norm;
+      const B = sampleWord('OM PRAKASH MISHRA', N, norm, font);
+      wordRatio.v = measure('OM PRAKASH MISHRA', font) / norm;
       const R = new Float32Array(N * 3);
       const rnd = new Float32Array(N);
       for (let i = 0; i < N; i++) {

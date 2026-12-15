@@ -100,13 +100,24 @@ export default function Overlay({ ready }) {
         'pnl-hero',
         <>
           <div className="hm-col">
-            <span className="mono dim">Shamya Lohitha</span>
+            <span className="mono dim">Om Prakash Mishra</span>
             <span>Full Stack Developer</span>
           </div>
           <div className="hm-col right">
             <span className="mono dim">AI · Systems · Interfaces</span>
-            <span>India — 2026</span>
+            <span></span>
           </div>
+          <button
+            type="button"
+            className="scroll-cue"
+            aria-label="Scroll to explore"
+            onClick={() => scrollToU(centerU(tl, I.about))}
+          >
+            <span className="scroll-cue-icon" aria-hidden="true">
+              <span />
+            </span>
+            <span className="mono">Scroll to explore</span>
+          </button>
         </>,
         0.25
       )}
@@ -122,21 +133,21 @@ export default function Overlay({ ready }) {
             <Words text="I design and engineer *intelligent* products — scalable systems, calm interfaces, and AI that reads the *fine* *print.*" />
           </p>
           <div className="stats">
+            {/* <div> */}
+              {/* <b> */}
+                {/* <Count to={9.07} decimals={2} on={onSet.about} /> */}
+              {/* </b> */}
+              {/* <span className="mono dim">CGPA</span> */}
+            {/* </div> */}
             <div>
               <b>
-                <Count to={9.07} decimals={2} on={onSet.about} />
-              </b>
-              <span className="mono dim">CGPA</span>
-            </div>
-            <div>
-              <b>
-                <Count to={1230} on={onSet.about} />+
+                <Count to={250} on={onSet.about} />+
               </b>
               <span className="mono dim">Problems solved</span>
             </div>
             <div>
               <b>
-                0<Count to={8} on={onSet.about} />
+                0<Count to={3} on={onSet.about} />
               </b>
               <span className="mono dim">Certifications</span>
             </div>
@@ -235,13 +246,13 @@ export default function Overlay({ ready }) {
           <div className="honors">
             <div>
               <span className="hn-star">✦</span>
-              <span className="hn-big">Department Topper</span>
+              { <span className="hn-big">Secured 84%</span> }
               <span className="mono dim">Data Science</span>
             </div>
             <div>
               <span className="hn-star">✦</span>
               <span className="hn-big">Top 100 Team</span>
-              <span className="mono dim">Myntra WeForShe HackerRamp 2026</span>
+              <span className="mono dim">India Innovates by Municipal corporation of Delhi</span>
             </div>
           </div>
         </>,
@@ -278,7 +289,7 @@ export default function Overlay({ ready }) {
         <>
           <span className="mono dim">(06) Credentials</span>
           <h2 className="big">
-            <Words text="Eight *certifications*" />
+            <Words text="SIX *certifications*" />
           </h2>
         </>,
         0.4
@@ -297,9 +308,6 @@ function Nav({ show }) {
   const go = (id) => scrollToU(centerU(tl, tl.index[id]));
   return (
     <nav className={`nav ${show ? 'show' : ''}`}>
-      <button className="nav-mark" onClick={() => scrollToU(0)} aria-label="Back to start">
-        L<span>.</span>
-      </button>
       <div className="nav-links">
         {[
           ['work0', 'Work'],

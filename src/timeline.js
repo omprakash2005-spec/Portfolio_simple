@@ -5,7 +5,12 @@ import { clamp, smooth } from './store.js';
 export const FLOOR = -2.2;
 export const L = {
   gate: new THREE.Vector3(0, 1, -34),
-  m: [new THREE.Vector3(-1.9, 0, -62), new THREE.Vector3(1.9, 0, -80), new THREE.Vector3(-1.9, 0, -98)],
+  m: [
+    new THREE.Vector3(1.9, 0, -44),
+    new THREE.Vector3(-1.9, 0, -62),
+    new THREE.Vector3(1.9, 0, -80),
+    new THREE.Vector3(-1.9, 0, -98),
+  ],
   skills: new THREE.Vector3(0, 1, -128),
   towers: -160,
   arches: [-185, -200, -215],

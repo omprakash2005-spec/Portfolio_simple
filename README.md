@@ -1,10 +1,10 @@
-# Lohitha — Portfolio
+# Om Prakash Mishra — Portfolio
 
 An immersive 3D portfolio. Scrolling flies the camera through a dark, misty world, one room per section:
 
 | Room | What happens |
 | --- | --- |
-| **Smoke chamber** (hero) | 22k particles spell *PORTFOLIO*, flow into *LOHITHA*, and the portrait condenses out of real-time shader smoke |
+| **Smoke chamber** (hero) | 22k particles spell *PORTFOLIO*, flow into *OM PRAKASH MISHRA*, and the portrait condenses out of real-time shader smoke |
 | **Portal** | A breathing ring of particles frames the intro; the camera flies through it |
 | **Monolith gallery** | Black glass slabs under light shafts, each with a live animated project screen, reflected in the floor |
 | **Constellation** | Skills as a 3D neural network with travelling signals; hover a category to light it up |
@@ -65,10 +65,10 @@ src/
 ## Make it yours
 
 1. Edit `src/content.js` with your own projects, skills and journey.
-2. Replace `src/assets/lohitha.webp` with a portrait on a transparent background (about 880×940 px works well).
+2. Replace `src/assets/om-prakash-mishra.webp` with a portrait on a transparent background (about 880×940 px works well).
 3. Change the two words in `src/world/Hero.jsx` (search for `sampleWord`).
 
-The contact icons and the Résumé button are display-only by design.
+The contact icons open the linked email, LinkedIn, and phone actions. The Résumé button opens the Google Drive resume link in a new tab; ensure its sharing permissions allow visitors to view it.
 
 ## Performance notes
 
@@ -76,4 +76,4 @@ This is a WebGL-heavy site. Phones get fewer particles and a simpler floor autom
 
 ---
 
-Designed & built by Shamya Lohitha.
+Designed & built by Om Prakash Mishra.

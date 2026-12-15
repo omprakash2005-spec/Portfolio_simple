@@ -154,7 +154,53 @@ function drawCloset(g, t) {
   g.textAlign = 'left';
 }
 
-const DRAW = [drawPolicy, drawHeat, drawCloset];
+function drawCreditForge(g, t) {
+  g.fillStyle = '#0b0b0c';
+  g.fillRect(0, 0, SW, SH);
+  g.font = '500 18px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.45)';
+  g.fillText('CREDITFORGE', 48, 70);
+  g.fillText('CREDIT PROFILE', 48, 120);
+
+  const cx = SW / 2, cy = 310, r = 104;
+  g.lineWidth = 12;
+  g.strokeStyle = 'rgba(255,255,255,.1)';
+  g.beginPath();
+  g.arc(cx, cy, r, 0, Math.PI * 2);
+  g.stroke();
+  g.strokeStyle = '#f2f2f4';
+  g.lineCap = 'round';
+  g.beginPath();
+  g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.55);
+  g.stroke();
+  g.fillStyle = '#fff';
+  g.font = '300 58px "Inter Tight"';
+  g.textAlign = 'center';
+  g.fillText('742', cx, cy + 14);
+  g.font = '500 13px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.45)';
+  g.fillText('CREDIT SCORE', cx, cy + 42);
+  g.textAlign = 'left';
+
+  const factors = [
+    ['PAYMENT HISTORY', 0.88],
+    ['CREDIT UTILIZATION', 0.64],
+    ['CREDIT HISTORY', 0.76],
+    ['ACCOUNT MIX', 0.52],
+  ];
+  factors.forEach(([label, value], i) => {
+    const y = 500 + i * 76;
+    g.font = '500 13px "JetBrains Mono"';
+    g.fillStyle = 'rgba(255,255,255,.45)';
+    g.fillText(label, 48, y);
+    g.fillStyle = 'rgba(255,255,255,.1)';
+    g.fillRect(48, y + 18, SW - 96, 7);
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.fillRect(48, y + 18, (SW - 96) * value * (0.96 + Math.sin(t + i) * 0.02), 7);
+  });
+}
+
+const DRAW = [drawPolicy, drawHeat, drawCloset, drawCreditForge];
 
 function Monolith({ i, pos }) {
   const root = useRef();
